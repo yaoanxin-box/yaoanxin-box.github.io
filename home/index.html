@@ -84,11 +84,13 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:
 .air{display:grid;grid-template-columns:1fr 1fr;gap:12px}.air div{background:var(--soft);border-radius:22px;padding:16px 18px}.air span{display:flex;align-items:center;gap:8px;font-weight:700}.air svg{width:28px;height:28px}.air b{font-size:38px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}.air small{font-size:20px;font-weight:700}.air p{font-size:17px;color:var(--dim)}
 .air .hot svg{color:#e0561b}.air .wet svg{color:#1583c9}
 .pick{display:flex;align-items:center;gap:14px;border-radius:22px;padding:14px 18px;margin-bottom:12px;background:var(--k2);font-size:24px;font-weight:900}.pick input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.pick input{position:relative;-webkit-appearance:none;appearance:none;text-align:center;margin-left:auto;width:clamp(160px,44vw,190px);min-height:60px;border:2px solid var(--k);border-radius:14px;background:var(--field);font-size:22px;font-weight:900;padding:6px 4px;font-variant-numeric:tabular-nums}
+/* 校正時間 */
+.clock{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--soft);border-radius:22px;padding:14px 18px;margin-bottom:16px;--k:#4a5264}.clock p{flex:1;line-height:1.3}.clock p span{display:block;font-weight:700}.clock b{font-size:31px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums;margin-right:10px}.clock i{font-style:normal;font-weight:700;color:var(--good);white-space:nowrap}.clock i.off{color:var(--bad)}
 .page .hint{color:var(--dim);margin:0 0 16px}.page form+.hint,.page ol+.hint{margin-top:18px}
 #log{list-style:none;padding:0}#log h3{font-size:20px;margin:22px 0 6px}#log h3:first-child{margin-top:0}
 #log div{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}#log .cap{width:44px;height:44px;box-shadow:inset 0 -4px 0 #0000003d}#log .cap svg{width:26px;height:26px}#log b{display:block;font-size:19px;line-height:1.35}#log p span{color:var(--dim);font-size:17px}#log time{font-weight:700;font-variant-numeric:tabular-nums}
 nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
-nav button{flex:1;max-width:190px;min-height:64px;border-radius:16px;font-weight:700;font-size:17px;color:var(--dim);display:grid;justify-items:center;gap:2px}nav svg{width:28px;height:28px}nav [aria-current=page]{color:var(--link);background:var(--soft)}
+nav button{flex:1;max-width:190px;min-height:64px;border-radius:16px;font-weight:700;font-size:17px;color:var(--dim);display:grid;justify-items:center;gap:2px}nav svg{width:28px;height:28px}nav [aria-current=page]{color:var(--link);background:var(--soft)}nav button:focus-visible{outline-color:var(--main);outline-offset:-3px}
 dialog{border:0;border-radius:24px;background:var(--bg);color:var(--ink);width:min(420px,calc(100vw - 32px));padding:24px 22px 20px}dialog::backdrop{background:#0a0f1fb8}
 dialog h2{font-size:27px;margin-bottom:10px}dialog p{white-space:pre-line;margin-bottom:18px;font-size:19px}dialog .plain{margin-top:10px}
 @media(max-width:859px) and (max-height:700px){#door .sky img{width:70%}}
@@ -106,9 +108,23 @@ dialog h2{font-size:27px;margin-bottom:10px}dialog p{white-space:pre-line;margin
 #home{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);padding:0;min-height:100vh}#home .sky{position:sticky;top:0;height:100vh;padding:clamp(22px,3.4vh,40px) clamp(28px,3vw,64px) 0}
 .live{margin-top:3.4vh;font-size:clamp(18px,1.2vw,24px)}#home h1{margin-top:2px;font-size:clamp(38px,4vw,84px)}#more{font-size:clamp(19px,1.35vw,28px)}#next{font-size:clamp(18px,1.2vw,24px)}
 #home .sky img{position:absolute;left:0;right:0;bottom:4.5vh;width:min(45vw,84vh);margin:0 auto;filter:drop-shadow(0 22px 14px #00000057)}
-#side{padding:0 0 60px}#side .page{max-width:760px;padding:16px clamp(20px,2.4vw,48px) 0}nav{position:static;border:0;justify-content:flex-start;gap:8px;padding:20px clamp(20px,2.4vw,48px) 0;max-width:760px;margin:auto}nav button{display:flex;align-items:center;justify-content:center;min-height:58px;font-size:19px}
+[data-sky=night] #home .sky>i{top:34vh}
+#side{--u:min(1vw,1.9vh);--gap:clamp(10px,.8*var(--u),20px);display:flex;flex-direction:column;min-height:100vh;padding:clamp(14px,2.2vh,28px) clamp(20px,2vw,52px)}
+#side #demo{border-radius:20px;margin-bottom:var(--gap)}
+nav{position:static;border:0;gap:var(--gap);padding:0;margin-bottom:var(--gap)}nav button{max-width:none;display:flex;align-items:center;justify-content:center;gap:10px;min-height:max(54px,3.2*var(--u));font-size:max(19px,1.15*var(--u));background:var(--soft)}nav [aria-current=page]{background:var(--ink);color:#fff}nav svg{width:1.5em;height:1.5em}
+#side .page{max-width:none;width:100%;margin:0;padding:0;flex:1;display:flex;flex-direction:column;gap:var(--gap)}.page h2{font-size:max(26px,1.6*var(--u));margin:0}
+#notes:empty,#slots:empty{display:none}#notes,#slots,#timeForm{display:flex;flex-direction:column;gap:var(--gap)}#slots,#timeForm{flex:1}
+.note,.slot,.pick{margin:0}.note{font-size:max(18px,1.05*var(--u))}.note b{font-size:max(20px,1.25*var(--u))}
+.slot{flex:1;display:flex;flex-direction:column;justify-content:center;padding:12px max(18px,1.5*var(--u))}.row{gap:0 max(16px,1.3*var(--u))}
+.slot .cap,.pick .cap{width:max(58px,4.6*var(--u));height:max(58px,4.6*var(--u))}.slot .cap svg,.pick .cap svg{width:60%;height:60%}
+.slot h3{font-size:max(25px,1.9*var(--u))}.slot p{font-size:max(18px,1.2*var(--u))}.slot time{font-size:max(32px,3*var(--u))}
+.air{gap:var(--gap)}.air div{padding:max(12px,.9*var(--u)) max(18px,1.5*var(--u))}.air span{font-size:max(18px,1.1*var(--u))}.air b{font-size:max(36px,2.5*var(--u))}.air small{font-size:max(20px,1.2*var(--u))}
+.pick{flex:1;font-size:max(24px,1.9*var(--u));gap:max(14px,1.3*var(--u));padding:10px max(18px,1.5*var(--u))}.pick input{width:max(190px,12.5*var(--u));min-height:max(54px,3.8*var(--u));font-size:max(22px,1.6*var(--u))}
+#side .go{min-height:max(54px,3.4*var(--u));font-size:max(20px,1.25*var(--u))}#side .slot .go,#side .slot .plain{margin-top:max(10px,.7*var(--u))}
+.page .hint,.page form+.hint,.page ol+.hint{margin:0;font-size:max(17px,.95*var(--u))}
+.clock{margin:0;padding:max(12px,.9*var(--u)) max(18px,1.5*var(--u))}.clock .cap{width:max(58px,4.6*var(--u));height:max(58px,4.6*var(--u))}.clock .cap svg{width:60%;height:60%}.clock p{font-size:max(18px,1.1*var(--u))}.clock b{font-size:max(32px,2.2*var(--u))}#side .clock .go{width:max(190px,12.5*var(--u));margin:0 0 0 auto}
+#log b{font-size:max(19px,1.2*var(--u))}#log p span{font-size:max(17px,1*var(--u))}#log time{font-size:max(19px,1.2*var(--u))}#log h3{font-size:max(20px,1.3*var(--u))}#log div{padding:max(12px,.8*var(--u)) 0;grid-template-columns:max(44px,3*var(--u)) 1fr auto;gap:max(14px,1.1*var(--u))}#log .cap{width:max(44px,3*var(--u));height:max(44px,3*var(--u))}#log .cap svg{width:60%;height:60%}
 }
-@media(min-width:1650px) and (min-aspect-ratio:6/5){#side{zoom:1.2}}
 @media(prefers-reduced-motion:reduce){.count i{animation:none}}
 /* 小筆電：登入框縮緊，不用往下滑 */
 @media(min-width:860px) and (min-aspect-ratio:6/5) and (max-height:780px){#door .in{margin:12px 0;padding:20px 28px 16px}#door .fld{margin-bottom:10px}#door .wrap input{min-height:46px}#door .wrap select{min-height:42px}#door .in .go,#door .try{min-height:50px}#door h2{margin-bottom:6px}}
@@ -158,6 +174,7 @@ dialog h2{font-size:27px;margin-bottom:10px}dialog p{white-space:pre-line;margin
  <section class="page" id="time" hidden><h2>每天幾點提醒吃藥</h2>
   <form id="timeForm"><label class="pick s0"><span class="cap"><svg><use href="#i0"/></svg></span>早上<input type="time" id="t0" required></label><label class="pick s1"><span class="cap"><svg><use href="#i1"/></svg></span>中午<input type="time" id="t1" required></label><label class="pick s2"><span class="cap"><svg><use href="#i2"/></svg></span>晚上<input type="time" id="t2" required></label><button class="go" id="timeGo" disabled>儲存時間</button></form>
   <p class="hint" id="timeHint">改好以後，藥盒的螢幕也會跟著變。</p>
+  <div class="clock"><span class="cap"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg></span><p><span>藥盒現在的時間</span><b id="boxTime">--:--</b><i id="boxOff"></i></p><button type="button" class="go" id="clockGo" disabled>校正時間</button></div>
  </section>
  <section class="page" id="past" hidden><h2>最近做了什麼</h2><ol id="log"></ol>
   <p class="hint">紀錄只代表有開蓋或按確認，不代表已經吃藥，也分不出是哪一個人按的。</p>
@@ -246,7 +263,7 @@ function open(){
 }
 async function again(){if(!me||demo)return;try{await fresh();open()}catch(e){if(/TOKEN|USER|INVALID/.test(e.message))leave('請重新登入');else retry=setTimeout(again,8000)}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;sky();if(me&&(!stream||stream.readyState===2))again()})
-// ---- 下指令：只有關蓋、取消關蓋、改時間。
+// ---- 下指令：只有關蓋、取消關蓋、改時間、校正時間。
 async function order(what,i,v){
  if(wait)return
  const id=Math.random().toString(36).slice(2,12)
@@ -259,10 +276,11 @@ async function order(what,i,v){
  }catch(e){wait=null;tell('沒有送出去','請看你的手機或電腦有沒有網路，再按一次。')}
  paint()
 }
-const said={busy:'藥盒正在響或正在動，等一下再試。',fault:'馬達可能沒有開，或是蓋子卡住了。',position:'蓋子停在一半，要到藥盒前面按按鈕。',already:'蓋子本來就是關的。',away:'現在是外出模式，蓋子不會動。',locked:'馬達被停止了，要到藥盒前面按一下按鈕。',late:'指令太晚才到，為了安全沒有做，請再按一次。',button:'有人在藥盒旁邊按了按鈕，所以蓋子不會關。',cancelled:'已經取消，蓋子不會關。',cooldown:'馬達剛動過，等一下再試。'}
+const said={busy:'藥盒正在響或正在動，等一下再試。',fault:'馬達可能沒有開，或是蓋子卡住了。',position:'蓋子停在一半，要到藥盒前面按按鈕。',already:'蓋子本來就是關的。',away:'現在是外出模式，蓋子不會動。',locked:'馬達被停止了，要到藥盒前面按一下按鈕。',late:'指令太晚才到，為了安全沒有做，請再按一次。',button:'有人在藥盒旁邊按了按鈕，所以蓋子不會關。',cancelled:'已經取消，蓋子不會關。',cooldown:'馬達剛動過，等一下再試。',clock_error:'藥盒的時鐘沒有反應，請再試一次。'}
 function answered(){
  const a=data.ack;if(!wait||!a||a.id!==wait.id)return
  const w=wait;wait=null
+ if(w.what==='clock'){tell(a.r==='OK'?'藥盒的時間校正好了':'時間沒有校正成功',a.r==='OK'?'':said[a.r]||'請再試一次。');return}
  if(a.r==='OK'){if(w.what==='times')dirty=false;tell(w.what==='times'?'時間改好了':w.what==='cancel'?'已經取消':names[w.i]+'的蓋子關好了',w.what==='times'?'藥盒的螢幕也換成新的時間了。':w.what==='cancel'?'蓋子不會關。':'');return}
  tell(w.what==='times'?'時間沒有改成功':a.r==='button'||a.r==='cancelled'?'蓋子沒有關':names[w.i]+'的蓋子沒有關好',said[a.r]||'請再試一次。')
 }
@@ -270,7 +288,7 @@ function answered(){
 const demoLog=(k,i,ago)=>{demo.no++;data.log['e'+String(demo.no).padStart(8,'0')]=[Math.floor(now()/1000)+28800-(ago||0),k,i,0]}
 $('try').onclick=()=>{
  const slot=[480,720,1080].map((min,i)=>({s:i===1?2:1,err:0,min,pending:0,held:1}))
- demo={no:0};me={};data={got:1,log:{},state:{t:248,h:560,hl:80,damp:0,rtc:1,nv:1,away:0,auto:0,halt:0,ring:-1,moving:-1,up:0,far:-1,farRun:0,slot}}
+ demo={no:0};me={};data={got:1,log:{},state:{t:248,h:560,hl:80,damp:0,rtc:1,nv:1,away:0,auto:0,halt:0,ring:-1,moving:-1,up:0,far:-1,farRun:0,off:-3,slot}}
  const t=Math.floor(now()/1000)+28800,day=Math.floor(t/86400)*86400-86400
  slot.forEach((a,i)=>['ring','ack_btn','open_btn','close_btn'].forEach((k,n)=>{demo.no++;data.log['e'+String(demo.no).padStart(8,'0')]=[day+a.min*60+[0,60,61,240][n],k,i,0]}))
  demoLog('open_btn',1,300)
@@ -280,6 +298,7 @@ function demoOrder(id,what,i,v){
  const s=data.state,ack=r=>{data.ack={id,r};paint()},later=(f,ms)=>{const d=demo;d.timer=setTimeout(()=>{if(demo===d)f()},ms)}
  clearTimeout(demo.timer)
  if(what==='times')later(()=>{v.split(',').forEach((m,n)=>s.slot[n].min=+m);demoLog('edit_far',3);ack('OK')},900)
+ else if(what==='clock')later(()=>{s.off=0;demoLog('clock',3);ack('OK')},900)
  else if(what==='cancel')later(()=>{s.far=-1;demoLog('far_off',i);ack('OK')},400)
  else{demo.id=id;later(()=>{s.far=i;paint();later(()=>{s.far=-1;s.moving=i;demoLog('close_far',i);paint();later(()=>{s.moving=-1;s.slot[i].s=1;ack('OK')},2200)},10000)},700)}
 }
@@ -299,8 +318,8 @@ function page(p){for(const b of document.querySelectorAll('nav button')){const o
 for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{page(b.dataset.go);const y=$('side').offsetTop-8;if(innerWidth<860)scrollTo(0,b.dataset.go==='now'?0:y);else scrollTo(0,0)}
 // ---- 畫面
 const two=n=>String(n).padStart(2,'0'),hm=m=>two(Math.floor(m/60))+':'+two(m%60)
-const words={ring:'提醒吃藥',ack_btn:'按確認了',ack_app:'按確認了',open_btn:'打開蓋子',open_app:'打開蓋子',open_timer:'自動打開蓋子',close_btn:'關上蓋子',close_app:'關上蓋子',close_far:'關上蓋子',at_open:'蓋子打開了',at_shut:'蓋子關好了',fail:'蓋子沒有到位',conflict:'蓋子感應不正常',edit:'改了設定',edit_far:'改了吃藥時間',far_off:'取消遠端關蓋',test:'測試提醒',skip:'沒有自動開蓋',stop:'馬達被停止了',previous:'前一天的藥沒有確認',damp_on:'濕度過高',damp_off:'濕度恢復正常',later:'留到明天再吃',boot:'藥盒開機'}
-const by={ack_btn:'按藥盒的按鈕',open_btn:'按藥盒的按鈕',close_btn:'按藥盒的按鈕',ack_app:'用藥盒的網頁',open_app:'用藥盒的網頁',close_app:'用藥盒的網頁',edit:'用藥盒的網頁',close_far:'家人遠端操控',edit_far:'家人遠端操控',open_timer:'時間到了'}
+const words={ring:'提醒吃藥',ack_btn:'按確認了',ack_app:'按確認了',open_btn:'打開蓋子',open_app:'打開蓋子',open_timer:'自動打開蓋子',close_btn:'關上蓋子',close_app:'關上蓋子',close_far:'關上蓋子',at_open:'蓋子打開了',at_shut:'蓋子關好了',fail:'蓋子沒有到位',conflict:'蓋子感應不正常',edit:'改了設定',edit_far:'改了吃藥時間',far_off:'取消遠端關蓋',test:'測試提醒',skip:'沒有自動開蓋',stop:'馬達被停止了',previous:'前一天的藥沒有確認',damp_on:'濕度過高',damp_off:'濕度恢復正常',later:'留到明天再吃',boot:'藥盒開機',clock:'校正了時間'}
+const by={ack_btn:'按藥盒的按鈕',open_btn:'按藥盒的按鈕',close_btn:'按藥盒的按鈕',ack_app:'用藥盒的網頁',open_app:'用藥盒的網頁',close_app:'用藥盒的網頁',edit:'用藥盒的網頁',close_far:'家人遠端操控',edit_far:'家人遠端操控',open_timer:'時間到了',clock:'用藥盒的網頁'}
 const faults=['','蓋子感應不正常，請到藥盒前面檢查。','馬達可能沒有開。請藥盒旁邊的人打開馬達電源，再按一下那一格的按鈕。','蓋子關不起來。請藥盒旁邊的人看有沒有東西擋住、馬達電源有沒有開。','蓋子卡住了。請藥盒旁邊的人拿開東西，再按一下那一格的按鈕。','蓋子被人用手動過。請藥盒旁邊的人按一下那一格的按鈕。']
 function button(cls,t,off,f){const b=el('button',cls,t);b.type='button';b.disabled=!!off;b.onclick=f;return b}
 function paint(){
@@ -324,7 +343,8 @@ function paint(){
  if(miss.length&&!s.away)say.push(['warn',miss.join('、')+'的藥還沒確認','可以打電話關心一下。'])
  if(left.length)say.push(['warn',left.join('、')+'的蓋子還開著','沒有人在拿藥的話，可以幫忙關上。'])
  if(s.damp)say.push(['warn','濕度過高','藥品怕潮濕，請藥盒旁邊的人看一下。'])
- if(!s.rtc)say.push(['warn','藥盒的時間不準','請藥盒旁邊的人連藥盒的 Wi-Fi，打開藥盒的網頁，按「設定」裡的「校正時間」。'])
+ const off=s.off||0,gap=Math.abs(off)<100?Math.abs(off)+' 分鐘':'很多'
+ if(on&&(!s.rtc||off))say.push(['warn',s.rtc?'藥盒的時間'+(off<0?'慢了 ':'快了 ')+gap:'藥盒的時間不準','按「改時間」，再按「校正時間」。'])
  if(s.away)say.push(['warn','現在是外出模式','不會提醒，蓋子也不會動。要改回來，請到藥盒的網頁設定。'])
  const top=say.shift()||['good','一切正常',x.every(a=>a.s===1)?'三格的蓋子都關好了。':'']
  home.classList.toggle('off-line',!on);$('live').classList.toggle('off',!on);$('live').lastChild.textContent=demo?'示範的藥盒':on?'已連上藥盒':'藥盒沒有網路'
@@ -349,6 +369,9 @@ function paint(){
  set('temp',s.t===9999?'--':(s.t/10).toFixed(0));set('hum',s.h===9999?'--':(s.h/10).toFixed(0))
  if(!dirty&&!(document.activeElement&&document.activeElement.type==='time'))x.forEach((a,i)=>{if($('t'+i).value!==hm(a.min))$('t'+i).value=hm(a.min)})
  $('timeGo').disabled=!on||!dirty||!!wait;set('timeGo',wait&&wait.what==='times'?'正在儲存':'儲存時間');set('timeHint',on?'改好以後，藥盒的螢幕也會跟著變。':'藥盒現在沒有網路，不能從這裡改。急著改的話，請藥盒旁邊的人連藥盒的 Wi-Fi 來改。')
+ // 校正時間
+ set('boxTime',on&&s.rtc?hm(((Math.floor(now()/60000)+480+off)%1440+1440)%1440):'--:--');set('boxOff',!on?'':!s.rtc?'不準':off?(off<0?'慢了 ':'快了 ')+gap:'準確');$('boxOff').className=!s.rtc||off?'off':''
+ $('clockGo').disabled=!on||!!wait;set('clockGo',wait&&wait.what==='clock'?'正在校正':on?'校正時間':'沒有網路')
  paintLog()
 }
 let logged=''
@@ -358,15 +381,16 @@ function paintLog(){
  const rows=all.filter((r,n)=>{const o=all[n+1];return !(o&&/^at_/.test(r[1])&&o[2]===r[2]&&r[0]-o[0]<60&&(r[1]==='at_open'?/^open_/:/^close_/).test(o[1]))}).slice(0,60)
  const key=JSON.stringify([today,rows]);if(key===logged&&$('log').firstChild)return
  logged=key;const out=[];let day=null
- for(const [t,k,i] of rows){
+ for(const [t,k,i,more] of rows){
   const d=t?Math.floor(t/86400):-1
   if(d!==day){day=d;const z=new Date(t*1000);out.push(el('h3','',d<0?'時間不明':d===today?'今天':d===today-1?'昨天':(z.getUTCMonth()+1)+' 月 '+z.getUTCDate()+' 日'))}
-  const own=names[i]&&!/^(edit|boot|stop|damp)/.test(k),what=el('p','',el('b','',(own?names[i]+'，':'')+words[k]));if(by[k])what.append(el('span','',by[k]))
+  const own=names[i]&&!/^(edit|boot|stop|damp|clock)/.test(k),what=el('p','',el('b','',(own?names[i]+'，':'')+words[k]));if(by[k])what.append(el('span','',k==='clock'&&(more&2||demo)?by.edit_far:by[k]))
   const li=el('li','',el('div',own?'s'+i:'sx',cap(own?i:9),what,el('time','',t?hm(Math.floor(t/60)%1440):'')));out.push(li)
  }
  if(!rows.length)out.push(el('li','','還沒有紀錄'))
  $('log').replaceChildren(...out)
 }
+$('clockGo').onclick=()=>order('clock',0)
 $('timeForm').oninput=()=>{dirty=true;paint()}
 $('timeForm').onsubmit=e=>{
  e.preventDefault();const v=[0,1,2].map(i=>{const [h,m]=$('t'+i).value.split(':').map(Number);return h*60+m})

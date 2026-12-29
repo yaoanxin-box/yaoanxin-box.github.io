@@ -83,6 +83,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:
 .slot .go,.slot .plain{margin-top:14px}.slot .plain{background:var(--bg)}
 .count{height:10px;border-radius:5px;background:#00000024;margin-top:14px;overflow:hidden}.count i{display:block;height:100%;background:var(--k);transform-origin:left;animation:run 10s linear both}@keyframes run{to{transform:scaleX(0)}}
 .air{display:grid;grid-template-columns:1fr 1fr;gap:12px}.air div{background:var(--soft);border-radius:22px;padding:16px 18px}.air span{display:flex;align-items:center;gap:8px;font-weight:700}.air svg{width:28px;height:28px}.air b{font-size:38px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}.air small{font-size:20px;font-weight:700}.air p{font-size:17px;color:var(--dim)}
+#humGo{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:10px 18px;border-radius:22px;background:var(--soft);font-size:19px;font-weight:700;text-align:left}#humGo span{display:block}#humGo b{font-size:19px;font-weight:900;line-height:1.3;color:var(--link);white-space:nowrap}#humGo:disabled b{color:var(--dim)}
 .air .hot svg{color:#e0561b}.air .wet svg{color:#1583c9}
 .pick{display:flex;align-items:center;gap:14px;border-radius:22px;padding:14px 18px;margin-bottom:12px;background:var(--k2);font-size:24px;font-weight:900}.pick input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.pick input{position:relative;-webkit-appearance:none;appearance:none;text-align:center;margin-left:auto;width:clamp(160px,44vw,190px);min-height:60px;border:2px solid var(--k);border-radius:14px;background:var(--field);font-size:22px;font-weight:900;padding:6px 4px;font-variant-numeric:tabular-nums}
 /* 校正時間 */
@@ -93,7 +94,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:
 nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
 nav button{flex:1;max-width:190px;min-height:64px;border-radius:16px;font-weight:700;font-size:17px;color:var(--dim);display:grid;justify-items:center;gap:2px}nav svg{width:28px;height:28px}nav [aria-current=page]{color:var(--link);background:var(--soft)}nav button:focus-visible{outline-color:var(--main);outline-offset:-3px}
 dialog{border:0;border-radius:24px;background:var(--bg);color:var(--ink);width:min(420px,calc(100vw - 32px));padding:24px 22px 20px}dialog::backdrop{background:#0a0f1fb8}
-dialog h2{font-size:27px;margin-bottom:10px}dialog p{white-space:pre-line;margin-bottom:18px;font-size:19px}dialog .plain{margin-top:10px}
+dialog h2{font-size:27px;margin-bottom:10px}dialog p{white-space:pre-line;margin-bottom:18px;font-size:19px}dialog .plain{margin-top:10px}#humBox{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:900;font-size:20px;margin-bottom:20px}#humBox[hidden]{display:none}#humSel{min-height:58px;min-width:150px;border:2px solid var(--line);border-radius:14px;background:var(--field);color:var(--ink);font:inherit;padding:6px 12px}
 @media(max-width:859px) and (max-height:700px){#door .sky img{width:70%}}
 @media(max-width:350px){.row{grid-template-columns:auto 1fr}.slot time{grid-column:2}.pick{flex-wrap:wrap}}
 /* 電腦：整個螢幕是一個場景，登入框是一張白卡 */
@@ -132,7 +133,7 @@ nav{background:#fff;border-radius:20px;padding:6px;gap:6px}nav button{background
 #side{--h:max(94px,min(11*var(--u),(100vh - max(365px,25*var(--u)))/3))}#slots{flex:0 1 calc(3*var(--h) + 2*var(--gap))}#timeForm{flex:0 1 calc(3*var(--h) + 3*var(--gap) + max(54px,3.4*var(--u)))}
 .slot,.pick{background-repeat:no-repeat;background-position:56% 50%;background-size:auto 100%}.slot:has(button),.slot:has(.count){background-image:none!important}
 .s0.slot,.s0.pick{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 120'%3E%3Cg stroke='%23ffd257' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M180 44V26M133 57l-11-14M227 57l11-14M103 92l-17-7M257 92l17-7'/%3E%3C/g%3E%3Ccircle cx='180' cy='118' r='54' fill='%23ffd257'/%3E%3Cpath d='M0 120c50-26 98-30 150-12 62-22 130-24 210 12Z' fill='%23a9cdf7'/%3E%3C/svg%3E")}.s1.slot,.s1.pick{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 120'%3E%3Cg stroke='%23ffb84a' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M180 17V8M180 112v-9M137 60h-9M232 60h-9M149.600 29.600l-6-6M210.400 90.400l6 6M210.400 29.600l6-6M149.600 90.400l-6 6'/%3E%3C/g%3E%3Ccircle cx='180' cy='60' r='29' fill='%23ffb84a'/%3E%3Cpath transform='translate%28138 10%29' fill='%23fff' d='M44 88a13 13 0 0 1 2-26 20 20 0 0 1 38-4 15 15 0 0 1 4 30Z'/%3E%3C/svg%3E")}.s2.slot,.s2.pick{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 120'%3E%3Cpath d='M205 78A38 38 0 1 1 172 18a31 31 0 0 0 33 60Z' fill='%23ffd257'/%3E%3Cg fill='%238fd0ab'%3E%3Ccircle cx='70' cy='34' r='4'/%3E%3Ccircle cx='108' cy='84' r='3'/%3E%3Ccircle cx='246' cy='30' r='4'/%3E%3Ccircle cx='290' cy='78' r='3'/%3E%3Ccircle cx='32' cy='88' r='3'/%3E%3Ccircle cx='328' cy='36' r='3'/%3E%3C/g%3E%3C/svg%3E")}
-.air div,.clock{background:#fff}#timeGo:disabled{background:#ffffffd9}
+.air div,.clock,#humGo{background:#fff}#humGo{min-height:max(48px,3*var(--u));padding:6px max(18px,1.5*var(--u))}#humGo span,#humGo b{font-size:max(18px,1.1*var(--u))}#timeGo:disabled{background:#ffffffd9}
 #log{background:#fff;border-radius:22px;padding:max(16px,1.2*var(--u)) max(18px,1.5*var(--u))}#log li:last-child div{border:0}
 #log b{font-size:max(19px,1.2*var(--u))}#log p span{font-size:max(17px,1*var(--u))}#log time{font-size:max(19px,1.2*var(--u))}#log h3{font-size:max(20px,1.3*var(--u))}#log div{padding:max(12px,.8*var(--u)) 0;grid-template-columns:max(44px,3*var(--u)) 1fr auto;gap:max(14px,1.1*var(--u))}#log .cap{width:max(44px,3*var(--u));height:max(44px,3*var(--u))}#log .cap svg{width:60%;height:60%}
 }
@@ -180,7 +181,7 @@ nav{background:#fff;border-radius:20px;padding:6px;gap:6px}nav button{background
  <div id="demo" hidden><p id="demoSay"></p><div><button id="act"></button><button id="real">去登入</button></div></div>
  <nav aria-label="頁面"><button data-go="now" aria-current="page"><svg viewBox="0 0 32 32"><use href="#ix"/></svg>藥盒</button><button data-go="time"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg>改時間</button><button data-go="past"><svg viewBox="0 0 32 32"><path d="M12 8h15M12 16h15M12 24h15M5 8h.1M5 16h.1M5 24h.1"/></svg>紀錄</button></nav>
  <section class="page" id="now"><div id="notes"></div><div id="slots"></div>
-  <div class="air" id="air"><div class="hot"><span><svg viewBox="0 0 28 28"><path d="M17 16V6a3 3 0 0 0-6 0v10a6 6 0 1 0 6 0ZM14 11v9"/></svg>溫度</span><b id="temp">--</b><small> 度</small></div><div class="wet"><span><svg viewBox="0 0 28 28"><path d="M14 3s8 8.500 8 14a8 8 0 0 1-16 0c0-5.500 8-14 8-14Z"/></svg>濕度</span><b id="hum">--</b><small> %</small></div></div>
+  <div class="air" id="air"><div class="hot"><span><svg viewBox="0 0 28 28"><path d="M17 16V6a3 3 0 0 0-6 0v10a6 6 0 1 0 6 0ZM14 11v9"/></svg>溫度</span><b id="temp">--</b><small> 度</small></div><div class="wet"><span><svg viewBox="0 0 28 28"><path d="M14 3s8 8.500 8 14a8 8 0 0 1-16 0c0-5.500 8-14 8-14Z"/></svg>濕度</span><b id="hum">--</b><small> %</small></div><button type="button" id="humGo" disabled><span id="humNow"></span><b>更改</b></button></div>
  </section>
  <section class="page" id="time" hidden><h2>每天幾點提醒吃藥</h2>
   <form id="timeForm"><label class="pick s0"><span class="cap"><svg><use href="#i0"/></svg></span>早上<input type="time" id="t0" required></label><label class="pick s1"><span class="cap"><svg><use href="#i1"/></svg></span>中午<input type="time" id="t1" required></label><label class="pick s2"><span class="cap"><svg><use href="#i2"/></svg></span>晚上<input type="time" id="t2" required></label><button class="go" id="timeGo" disabled>儲存時間</button></form>
@@ -193,12 +194,13 @@ nav{background:#fff;border-radius:20px;padding:6px;gap:6px}nav button{background
  </div>
 </main>
 
-<dialog id="box"><h2 id="boxT"></h2><p id="boxP"></p><button class="go" id="boxY"></button><button class="plain" id="boxN">先不要</button></dialog>
+<dialog id="box"><h2 id="boxT"></h2><p id="boxP"></p><label id="humBox" hidden>濕度超過<select id="humSel"><option value="0">關閉</option><option value="40">40%（測試）</option><option value="60">60%</option><option value="65">65%</option><option value="70">70%</option><option value="75">75%</option><option value="80">80%</option><option value="85">85%</option></select></label><button class="go" id="boxY"></button><button class="plain" id="boxN">先不要</button></dialog>
 <script>
 const KEY='AIzaSyA_pWjFBmhbwex86cRC1Bjs5WulMAtZxH4',DB='https://yaoanxin-cc129-default-rtdb.asia-southeast1.firebasedatabase.app'
 const $=i=>document.getElementById(i),names=['早上','中午','晚上']
 let demo=null,me=null,data={},stream=null,skew=0,wait=null,dirty=false,renew=0,retry=0,drawn='',farSeen=0,farWas=-1
 const now=()=>Date.now()+skew,set=(i,t)=>{if($(i).textContent!==t)$(i).textContent=t}
+const set2=(e,t)=>{if(e.textContent!==t)e.textContent=t}
 const el=(tag,cls,...kids)=>{const d=document.createElement(tag);if(cls)d.className=cls;d.append(...kids);return d}
 const cap=i=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#i'+(names[i]?i:'x'));s.append(u);return el('span','cap',s)}
 function sky(){const h=new Date().getHours();document.documentElement.dataset.sky=h>=5&&h<11?'dawn':h>=11&&h<17?'noon':'night'}
@@ -274,7 +276,7 @@ function open(){
 }
 async function again(){if(!me||demo)return;try{await fresh();open()}catch(e){if(/TOKEN|USER|INVALID/.test(e.message))leave('請重新登入');else retry=setTimeout(again,8000)}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;sky();if(me&&(!stream||stream.readyState===2))again()})
-// ---- 下指令：只有關蓋、取消關蓋、改時間、校正時間。
+// ---- 下指令：只有關蓋、取消關蓋、改時間、校正時間、改濕度警報。
 async function order(what,i,v){
  if(wait)return
  const id=Math.random().toString(36).slice(2,12)
@@ -292,11 +294,12 @@ function answered(){
  const a=data.ack;if(!wait||!a||a.id!==wait.id)return
  const w=wait;wait=null
  if(w.what==='clock'){tell(a.r==='OK'?'藥盒的時間校正好了':'時間沒有校正成功',a.r==='OK'?'':said[a.r]||'請再試一次。');return}
+ if(w.what==='humid'){tell(a.r==='OK'?'濕度警報改好了':'濕度警報沒有改成功',a.r==='OK'?(s=>s&&s.hl?'濕度超過 '+s.hl+'%，藥盒就會響。':'')(data.state):said[a.r]||'請再試一次。');return}
  if(a.r==='OK'){if(w.what==='times')dirty=false;tell(w.what==='times'?'時間改好了':w.what==='cancel'?'已經取消':names[w.i]+'的蓋子關好了',w.what==='times'?'藥盒的螢幕也換成新的時間了。':w.what==='cancel'?'蓋子不會關。':'');return}
  tell(w.what==='times'?'時間沒有改成功':a.r==='button'||a.r==='cancelled'?'蓋子沒有關':names[w.i]+'的蓋子沒有關好',said[a.r]||'請再試一次。')
 }
 // ---- 試用：不連雲端，藥盒的反應都在這個網頁裡假裝。
-const demoLog=(k,i,ago)=>{demo.no++;data.log['e'+String(demo.no).padStart(8,'0')]=[Math.floor(now()/1000)+28800-(ago||0),k,i,0]}
+const demoLog=(k,i,ago,more)=>{demo.no++;data.log['e'+String(demo.no).padStart(8,'0')]=[Math.floor(now()/1000)+28800-(ago||0),k,i,more||0]}
 $('try').onclick=()=>{
  const slot=[480,720,1080].map((min,i)=>({s:i===1?2:1,err:0,min,pending:0,held:1}))
  demo={no:0};me={};data={got:1,log:{},state:{t:248,h:560,hl:80,damp:0,rtc:1,nv:1,away:0,auto:0,halt:0,ring:-1,moving:-1,up:0,far:-1,farRun:0,off:-3,slot}}
@@ -310,6 +313,7 @@ function demoOrder(id,what,i,v){
  clearTimeout(demo.timer)
  if(what==='times')later(()=>{v.split(',').forEach((m,n)=>s.slot[n].min=+m);demoLog('edit_far',3);ack('OK')},900)
  else if(what==='clock')later(()=>{s.off=0;demoLog('clock',3);ack('OK')},900)
+ else if(what==='humid')later(()=>{s.hl=+v;s.damp=+(s.hl&&s.h>=s.hl*10);demoLog('edit',3,0,6);ack('OK')},900)
  else if(what==='cancel')later(()=>{s.far=-1;demoLog('far_off',i);ack('OK')},400)
  else{demo.id=id;later(()=>{s.far=i;paint();later(()=>{s.far=-1;s.moving=i;demoLog('close_far',i);paint();later(()=>{s.moving=-1;s.slot[i].s=1;ack('OK')},2200)},10000)},700)}
 }
@@ -322,7 +326,7 @@ $('act').onclick=()=>{
 // ---- 視窗
 let yes=null
 function tell(t,p){ask(t,p,'知道了',null)}
-function ask(t,p,y,run){$('boxT').textContent=t;$('boxP').textContent=p;$('boxP').hidden=!p;$('boxY').textContent=y;$('boxN').hidden=!run;yes=run;if(!$('box').open)$('box').showModal()}
+function ask(t,p,y,run,pick){$('humBox').hidden=!pick;$('boxT').textContent=t;$('boxP').textContent=p;$('boxP').hidden=!p;$('boxY').textContent=y;$('boxN').hidden=!run;yes=run;if(!$('box').open)$('box').showModal()}
 $('boxY').onclick=()=>{const f=yes;yes=null;$('box').close();if(f)f()};$('boxN').onclick=()=>{yes=null;$('box').close()}
 // ---- 換頁
 function page(p){for(const b of document.querySelectorAll('nav button')){const on=b.dataset.go===p;$(b.dataset.go).hidden=!on;on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}}
@@ -353,7 +357,7 @@ function paint(){
  if(s.ring>=0)say.push(['warn',names[s.ring]+'吃藥時間到了','藥盒正在提醒，還沒有人按確認。'])
  if(miss.length&&!s.away)say.push(['warn',miss.join('、')+'的藥還沒確認','可以打電話關心一下。'])
  if(left.length)say.push(['warn',left.join('、')+'的蓋子還開著','沒有人在拿藥的話，可以幫忙關上。'])
- if(s.damp)say.push(['warn','濕度過高','藥品怕潮濕，請藥盒旁邊的人看一下。'])
+ if(s.damp)say.push(['warn','濕度過高'+(s.h===9999?'':'，現在 '+(s.h/10).toFixed(0)+'%'),'藥品怕潮濕，請藥盒旁邊的人看一下。'])
  const off=s.off||0,gap=Math.abs(off)<100?Math.abs(off)+' 分鐘':'很多'
  if(on&&(!s.rtc||off))say.push(['warn',s.rtc?'藥盒的時間'+(off<0?'慢了 ':'快了 ')+gap:'藥盒的時間不準','按「改時間」，再按「校正時間」。'])
  if(s.away)say.push(['warn','現在是外出模式','不會提醒，蓋子也不會動。要改回來，請到藥盒的網頁設定。'])
@@ -378,6 +382,7 @@ function paint(){
    return d}))
  }
  set('temp',s.t===9999?'--':(s.t/10).toFixed(0));set('hum',s.h===9999?'--':(s.h/10).toFixed(0))
+ set('humNow',s.hl?'濕度超過 '+s.hl+'% 會響':'濕度警報：關閉');$('humGo').disabled=!on||!!wait;set2($('humGo').lastChild,wait&&wait.what==='humid'?'正在儲存':on?'更改':'沒有網路')
  if(!dirty&&!(document.activeElement&&document.activeElement.type==='time'))x.forEach((a,i)=>{if($('t'+i).value!==hm(a.min))$('t'+i).value=hm(a.min)})
  $('timeGo').disabled=!on||!dirty||!!wait;set('timeGo',wait&&wait.what==='times'?'正在儲存':'儲存時間');set('timeHint',on?'改好以後，藥盒的螢幕也會跟著變。':'藥盒現在沒有網路，不能從這裡改。急著改的話，請藥盒旁邊的人連藥盒的 Wi-Fi 來改。')
  // 校正時間
@@ -395,12 +400,13 @@ function paintLog(){
  for(const [t,k,i,more] of rows){
   const d=t?Math.floor(t/86400):-1
   if(d!==day){day=d;const z=new Date(t*1000);out.push(el('h3','',d<0?'時間不明':d===today?'今天':d===today-1?'昨天':(z.getUTCMonth()+1)+' 月 '+z.getUTCDate()+' 日'))}
-  const own=names[i]&&!/^(edit|boot|stop|damp|clock)/.test(k),what=el('p','',el('b','',(own?names[i]+'，':'')+words[k]));if(by[k])what.append(el('span','',k==='clock'&&(more&2||demo)?by.edit_far:by[k]))
+  const own=names[i]&&!/^(edit|boot|stop|damp|clock)/.test(k),what=el('p','',el('b','',(own?names[i]+'，':'')+(k==='edit'&&more&4?'改了濕度警報':words[k])));if(by[k])what.append(el('span','',(k==='clock'||k==='edit')&&(more&2||demo)?by.edit_far:by[k]))
   const li=el('li','',el('div',own?'s'+i:'sx',cap(own?i:9),what,el('time','',t?hm(Math.floor(t/60)%1440):'')));out.push(li)
  }
  if(!rows.length)out.push(el('li','','還沒有紀錄'))
  $('log').replaceChildren(...out)
 }
+$('humGo').onclick=()=>{const v=data.state.hl;$('humSel').value=v;ask('濕度警報','濕度連續 30 秒太高，藥盒就會響、亮紫燈，這裡也會寫出來。按藥盒任何一顆按鈕，聲音就會停。','儲存',()=>{const n=$('humSel').value;if(+n!==v)order('humid',0,n)},true)}
 $('clockGo').onclick=()=>order('clock',0)
 $('timeForm').oninput=()=>{dirty=true;paint()}
 $('timeForm').onsubmit=e=>{

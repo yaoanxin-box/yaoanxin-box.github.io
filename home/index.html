@@ -49,6 +49,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:
 .wrap:focus-within{border-color:var(--main);box-shadow:0 0 0 3px color-mix(in srgb,var(--main) 30%,transparent)}
 .wrap>svg{width:26px;height:26px;flex:none;margin-left:16px;color:var(--main)}
 .wrap input{flex:1;border:0;background:none;outline:0;min-height:58px;padding:8px 12px;font-size:20px;font-weight:700}
+#mailBox .wrap{flex-wrap:wrap}.wrap input{min-width:0}.wrap select{flex:0 0 100%;border:0;border-top:2px solid #ddd6c9;color:var(--link);font:inherit;font-size:20px;font-weight:700;min-height:52px;padding:0 44px 0 54px;border-radius:0 0 14px 14px;cursor:pointer;appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m4 7 6 6 6-6' fill='none' stroke='%23a52a08' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center/20px}
 .wrap button{flex:none;font-weight:700;color:var(--link);padding:0 18px 0 8px;font-size:18px}
 .wrong .wrap{border-color:var(--bad)}
 .who{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--soft);border-radius:16px;padding:8px 18px;margin-bottom:16px}.who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who button{flex:none}
@@ -109,6 +110,8 @@ dialog h2{font-size:27px;margin-bottom:10px}dialog p{white-space:pre-line;margin
 }
 @media(min-width:1650px) and (min-aspect-ratio:6/5){#side{zoom:1.2}}
 @media(prefers-reduced-motion:reduce){.count i{animation:none}}
+/* 小筆電：登入框縮緊，不用往下滑 */
+@media(min-width:860px) and (min-aspect-ratio:6/5) and (max-height:780px){#door .in{margin:12px 0;padding:20px 28px 16px}#door .fld{margin-bottom:10px}#door .wrap input{min-height:46px}#door .wrap select{min-height:42px}#door .in .go,#door .try{min-height:50px}#door h2{margin-bottom:6px}}
 </style>
 </head>
 <body>
@@ -130,7 +133,7 @@ dialog h2{font-size:27px;margin-bottom:10px}dialog p{white-space:pre-line;margin
   <h2 id="ask1">登入看藥盒</h2>
   <p class="msg" id="doorBad" role="alert" hidden></p>
   <div class="who" id="who" hidden><b id="whoMail"></b><button type="button" class="link" id="swap">換信箱</button></div>
-  <label class="fld" id="mailBox">信箱<span class="wrap"><svg viewBox="0 0 26 26"><rect x="3" y="5" width="20" height="16" rx="3"/><path d="m4 8 9 7 9-7"/></svg><input id="mail" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false"></span></label>
+  <label class="fld" id="mailBox">信箱<span class="wrap"><svg viewBox="0 0 26 26"><rect x="3" y="5" width="20" height="16" rx="3"/><path d="m4 8 9 7 9-7"/></svg><input id="mail" type="text" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="信箱"><select id="at" aria-label="信箱後面"><option>@gmail.com</option><option>@yahoo.com.tw</option><option>@yahoo.com</option><option>@icloud.com</option><option>@hotmail.com</option><option>@outlook.com</option><option value="">其他</option></select></span></label>
   <label class="fld" id="passBox">雲端密碼<span class="wrap"><svg viewBox="0 0 26 26"><rect x="4" y="11" width="18" height="12" rx="3"/><path d="M8 11V8a5 5 0 0 1 10 0v3M13 16v3"/></svg><input id="pass" type="password" autocomplete="current-password"><button type="button" id="eye" aria-label="顯示密碼">顯示</button></span></label>
   <label class="keep" id="keepBox"><input type="checkbox" id="keep" checked>記住信箱，下次只要打密碼</label>
   <button class="go" id="go">登入</button>
@@ -174,7 +177,13 @@ function sky(){const h=new Date().getHours();document.documentElement.dataset.sk
 sky();$('pic2').src=document.querySelector('#door img').src
 // ---- 登入。憑證只放在記憶體，關掉網頁就要重新輸入密碼。只有信箱可以選擇記在這支手機。
 const mem={get(){try{return localStorage.getItem('mail')||''}catch(e){return ''}},set(v){try{v?localStorage.setItem('mail',v):localStorage.removeItem('mail')}catch(e){}}}
-function doorway(){const m=mem.get();$('mail').value=m;$('whoMail').textContent=m;$('who').hidden=!m;$('mailBox').hidden=$('keepBox').hidden=!!m;set('ask1',m?'輸入密碼':'登入看藥盒')}
+// 信箱只要打前面，後面用選的。自己打了整串，或手機自動填入整串，也看得懂。
+function mailNow(){const m=$('mail').value.trim();return !m||m.includes('@')?m:m+$('at').value}
+function mailLook(){const full=$('mail').value.includes('@');$('at').hidden=full;$('mail').placeholder=$('at').value?'':'要打完整信箱'}
+function mailPut(m){const k=m.indexOf('@'),end=k<1?'':m.slice(k).toLowerCase();if(end&&[...$('at').options].some(o=>o.value===end)){$('at').value=end;m=m.slice(0,k)}$('mail').value=m;mailLook()}
+const mailOK=m=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)
+$('mail').oninput=mailLook;$('mail').onchange=()=>mailPut($('mail').value.trim());$('at').onchange=()=>{mailLook();if(!$('mail').value)$('mail').focus()}
+function doorway(){const m=mem.get();mailPut(m);$('whoMail').textContent=m;$('who').hidden=!m;$('mailBox').hidden=$('keepBox').hidden=!!m;set('ask1',m?'輸入密碼':'登入看藥盒')}
 $('swap').onclick=()=>{mem.set('');doorway();$('mail').focus()}
 doorway()
 async function post(url,body,form){
@@ -185,8 +194,8 @@ function bad(t,where,good){$('doorBad').textContent=t;$('doorBad').hidden=!t;$('
 function seePass(on){$('pass').type=on?'text':'password';$('eye').textContent=on?'隱藏':'顯示';$('eye').setAttribute('aria-label',on?'隱藏密碼':'顯示密碼')}
 $('eye').onclick=()=>seePass($('pass').type==='password')
 $('form').onsubmit=async e=>{
- e.preventDefault();const mail=$('mail').value.trim(),pass=$('pass').value
- if(!mail||!$('mail').checkValidity()){bad(mail?'信箱好像少打了什麼，請再看一次':'請先輸入信箱','mailBox');$('mail').focus();return}
+ e.preventDefault();const mail=mailNow(),pass=$('pass').value
+ if(!mail||!mailOK(mail)){bad(mail?'信箱好像少打了什麼，請再看一次':'請先輸入信箱','mailBox');$('mail').focus();return}
  if(!pass){bad('請輸入密碼','passBox');$('pass').focus();return}
  bad('');$('go').disabled=true;$('go').textContent='正在登入'
  try{
@@ -201,8 +210,8 @@ $('form').onsubmit=async e=>{
  $('go').disabled=false;$('go').textContent='登入'
 }
 $('lost').onclick=()=>{
- const mail=$('mail').value.trim()
- if(!mail||!$('mail').checkValidity()){bad('請先輸入信箱，再按忘記密碼','mailBox');$('mail').focus();return}
+ const mail=mailNow()
+ if(!mail||!mailOK(mail)){bad('請先輸入信箱，再按忘記密碼','mailBox');$('mail').focus();return}
  ask('要重新設定密碼嗎？','會寄一封信到\n'+mail+'\n\n打開信裡的連結，就能設定新密碼。','寄信給我',async()=>{
   try{await post('https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode',{requestType:'PASSWORD_RESET',email:mail});bad('信寄出去了，請到信箱收信。沒看到的話，找一下垃圾信件。','',true)}
   catch(x){bad(/TOO_MANY|EXCEED/.test(x.message)?'寄太多次了，請晚一點再試':/fetch|network|load/i.test(x.message)?'連不上網路，請再試一次':'信沒有寄出去，請檢查信箱有沒有打錯')}

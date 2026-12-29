@@ -312,7 +312,9 @@ function paint(){
  if(demo){data.seen=now();const b=$('act');b.hidden=s.moving>=0||(s.far<0&&(s.slot[1].s===2||!!wait));set('act',s.far>=0?'假裝有人按藥盒按鈕':'假裝有人打開蓋子')
   set('demoSay','試用中，不會動到真的藥盒。'+(s.far>=0?'現在藥盒會響 10 秒。':s.slot[1].s===2&&!wait?'按「幫忙關蓋子」試試看。':''))}
  $('next').hidden=$('air').hidden=!s
- if(!s){home.classList.remove('off-line');$('live').hidden=true;set('big',data.got?'還沒收到藥盒的資料':'正在找藥盒');set('more',data.got?'請先在藥盒的設定裡登入雲端。':'等一下就好。');for(const i of ['slots','log','notes'])$(i).textContent='';$('timeGo').disabled=true;drawn='';return}
+ if(!s){home.classList.remove('off-line');$('live').hidden=true;set('big',data.got?'藥盒還沒連上':'正在找藥盒');set('more',data.got?'這個帳號還沒有藥盒的資料。':'等一下就好。');$('more').hidden=false;for(const i of ['slots','log','notes'])$(i).textContent='';
+  if(data.got)$('notes').append(el('div','note warn',el('b','','請讓藥盒也登入這個帳號'),'手機先連上藥盒的 Wi-Fi，打開藥盒的網頁。'),el('div','note warn',el('b','','按「設定」，再按「雲端帳號」'),'輸入一樣的信箱和雲端密碼。登入後，這裡會自己出現三個藥格。'));
+  $('timeGo').disabled=true;drawn='';return}
  $('live').hidden=false
  const seen=data.seen||0,on=now()-seen<150000,x=s.slot,f=x.findIndex(a=>a.err||a.s===3),say=[]
  if(!on)say.push(['bad','藥盒現在沒有連上網路','下面是 '+new Date(seen).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})+' 的狀況。提醒和按鈕還是能用。'])
@@ -341,7 +343,7 @@ function paint(){
    const d=el('div','slot s'+i,el('div','row',cap(i),el('div','',el('h3','',names[i]),p),el('time','',hm(a.min))))
    if(far){const bar=el('i','');bar.style.animationDelay=-(Date.now()-farSeen)+'ms';d.append(el('div','count',bar),button('plain','不要關了',!on,()=>{wait=null;order('cancel',i)}))}
    else if(a.s===2&&s.moving!==i){const doing=wait&&wait.what==='close'&&wait.i===i,why=!on?'連上網路後才能關':s.away?'外出模式，不能關':f>=0?'蓋子有問題，先不能關':s.ring>=0?'正在提醒，先不能關':''
-    d.append(button('go',doing?'已經送出，請等一下':why||'幫忙關蓋子',why||wait||s.moving>=0||s.far>=0,()=>ask('要關上'+names[i]+'的蓋子嗎？','你看不到現場，先想一下有沒有人正在拿藥。\n\n藥盒會先響 10 秒，螢幕會寫「家人用手機要關'+names[i]+'的蓋子」。旁邊的人按任何一顆按鈕，蓋子就不會關。','關蓋子',()=>order('close',i))))}
+    d.append(button('go',doing?'已經送出，請等一下':why||'幫忙關蓋子',why||wait||s.moving>=0||s.far>=0,()=>ask('要關上'+names[i]+'的蓋子嗎？','你看不到現場，先想一下有沒有人正在拿藥。\n\n藥盒會先響 10 秒，螢幕會寫「家人遠端操控，要關'+names[i]+'的蓋子」。旁邊的人按任何一顆按鈕，蓋子就不會關。','關蓋子',()=>order('close',i))))}
    return d}))
  }
  set('temp',s.t===9999?'--':(s.t/10).toFixed(0));set('hum',s.h===9999?'--':(s.h/10).toFixed(0))

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.firebasedatabase.app;form-action 'none';base-uri 'none'">
+<title>藥安心</title>
+<style>
+:root{--bg:#f7f3ee;--card:#fff;--ink:#2a211b;--dim:#6b5c52;--line:#e4dad1;--main:#b8390c;--on:#fff;--bad:#9d1f12;--badbg:#ffe9e3;--warn:#6d4600;--warnbg:#fff1cf;--good:#1f6138;--goodbg:#e2f3e6;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#14161c;--card:#1e222b;--ink:#f3eee6;--dim:#b7b0a6;--line:#343a46;--main:#ffb066;--on:#2a1500;--bad:#ffb4a6;--badbg:#45211c;--warn:#ffdf9a;--warnbg:#41340f;--good:#a6e5b7;--goodbg:#1b3d29;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px calc(40px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+h1{font-size:24px;margin:0}h2{font-size:20px;margin:28px 0 8px}
+button,input{font:inherit;color:inherit}
+button{min-height:52px;padding:10px 18px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+button.main{background:var(--main);border-color:var(--main);color:var(--on)}button.wide{width:100%}
+button.text{border:0;background:none;min-height:44px;padding:4px 0;color:var(--dim);font-weight:400;text-decoration:underline}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+label{display:block;margin:14px 0}input{display:block;width:100%;min-height:54px;margin-top:4px;padding:10px 12px;border:1px solid var(--dim);border-radius:8px;background:var(--card);font-size:20px}
+.say{padding:12px 14px;border-radius:8px;margin:0 0 12px}.good{background:var(--goodbg);color:var(--good)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}
+.say b{display:block;font-size:20px}.dim{color:var(--dim);font-size:16px}
+.slot{background:var(--card);border-top:1px solid var(--line);padding:16px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+.slots{border:1px solid var(--line);border-top:0;border-radius:8px;overflow:hidden}
+.slot h3{margin:0;font-size:22px}.slot time{font-size:22px;font-variant-numeric:tabular-nums}.slot p{margin:0}.slot button{grid-column:1/3;margin-top:10px}
+.air{display:flex;gap:32px;margin:14px 0 0}.air b{font-size:22px;display:block;font-variant-numeric:tabular-nums}
+ol{list-style:none;margin:0;padding:0}li{display:grid;grid-template-columns:7.2em 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}li time{color:var(--dim);font-variant-numeric:tabular-nums}
+.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+dialog{border:0;border-radius:10px;background:var(--card);color:var(--ink);max-width:min(420px,calc(100vw - 32px));padding:22px}dialog::backdrop{background:#000a}
+dialog h2{margin:0 0 8px;font-size:24px}dialog p{white-space:pre-line;margin:0 0 18px}dialog button{width:100%;margin-top:8px}
+</style>
+</head>
+<body>
+<main id="door">
+ <h1>藥安心智慧藥盒</h1>
+ <p>家人在外面，也能看藥盒的狀況。</p>
+ <form id="form">
+  <label>信箱<input id="mail" type="email" autocomplete="username" required></label>
+  <label>密碼<input id="pass" type="password" autocomplete="current-password" required></label>
+  <p class="say bad" id="doorBad" role="alert" hidden></p>
+  <button class="main wide" id="go">登入</button>
+ </form>
+ <button class="text" id="eye" type="button">顯示密碼</button>
+</main>
+<main id="home" hidden>
+ <header><h1>藥安心智慧藥盒</h1><button class="text" id="out">登出</button></header>
+ <div id="top" aria-live="polite"></div>
+ <div class="slots" id="slots"></div>
+ <div class="air"><div><span class="dim">溫度</span><b id="temp">--</b></div><div><span class="dim">濕度</span><b id="hum">--</b></div></div>
+ <h2>改吃藥時間</h2>
+ <form id="timeForm"><div class="times"><label>早上<input type="time" id="t0" required></label><label>中午<input type="time" id="t1" required></label><label>晚上<input type="time" id="t2" required></label></div><button class="main wide" id="timeGo" disabled>儲存時間</button></form>
+ <h2>最近做了什麼</h2>
+ <p class="dim">藥盒分得出是按藥盒按鈕、用旁邊的手機，還是從這個網站，分不出是哪一個人。</p>
+ <ol id="log"></ol>
+ <p class="dim">紀錄只代表有開蓋或按確認，不代表已經吃藥。</p>
+</main>
+<dialog id="box"><h2 id="boxT"></h2><p id="boxP"></p><button class="main" id="boxY"></button><button id="boxN">先不要</button></dialog>
+<script>
+const KEY='AIzaSyA_pWjFBmhbwex86cRC1Bjs5WulMAtZxH4',DB='https://yaoanxin-cc129-default-rtdb.asia-southeast1.firebasedatabase.app'
+const $=i=>document.getElementById(i),names=['早上','中午','晚上'],keys=['藍色','紅色','綠色']
+let me=null,data={},stream=null,skew=0,wait=null,dirty=false,renew=0,retry=0
+const now=()=>Date.now()+skew
+// ---- 登入。憑證只放在記憶體，關掉網頁就要重新輸入密碼。
+async function post(url,body,form){
+ const r=await fetch(url+'?key='+KEY,{method:'POST',headers:{'Content-Type':form?'application/x-www-form-urlencoded':'application/json'},body:form?new URLSearchParams(body):JSON.stringify(body)})
+ const j=await r.json();if(!r.ok)throw new Error(j.error&&(j.error.message||j.error)||'fail');return j
+}
+function bad(t){$('doorBad').textContent=t;$('doorBad').hidden=!t}
+$('eye').onclick=()=>{const p=$('pass'),on=p.type==='password';p.type=on?'text':'password';$('eye').textContent=on?'隱藏密碼':'顯示密碼'}
+$('form').onsubmit=async e=>{
+ e.preventDefault();bad('');$('go').disabled=true
+ try{
+  const j=await post('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword',{email:$('mail').value.trim(),password:$('pass').value,returnSecureToken:true})
+  me={id:j.idToken,ticket:j.refreshToken,uid:j.localId};$('pass').value='';$('pass').type='password';$('eye').textContent='顯示密碼'
+  $('door').hidden=true;$('home').hidden=false;data={};paint();open()
+ }catch(x){
+  const m=String(x.message)
+  if(/INVALID|NOT_FOUND|MISSING/.test(m)){$('pass').value='';$('pass').focus();bad('信箱或密碼錯誤，請重新輸入')}
+  else bad(/TOO_MANY/.test(m)?'錯太多次了，請過幾分鐘再試':/DISABLED/.test(m)?'這個帳號已經停用':'連不上網路，請再試一次')
+ }
+ $('go').disabled=false
+}
+function leave(t){clearTimeout(renew);clearTimeout(retry);if(stream)stream.close();stream=null;me=null;wait=null;data={};dirty=false;if($('box').open)$('box').close();$('home').hidden=true;$('door').hidden=false;bad(t||'')}
+$('out').onclick=()=>leave()
+async function fresh(){
+ const j=await post('https://securetoken.googleapis.com/v1/token',{grant_type:'refresh_token',refresh_token:me.ticket},true)
+ if(me){me.id=j.id_token;me.ticket=j.refresh_token}
+}
+const place=p=>DB+'/box/'+me.uid+p+'.json?auth='+encodeURIComponent(me.id)
+// ---- 即時接收。藥盒一有變化，畫面就會跟著變。
+function put(path,v,merge){
+ const k=path.split('/').filter(Boolean)
+ if(!k.length){data=merge?data:{};for(const [a,b] of Object.entries(v||{}))put('/'+a,b);return}
+ let o=data;for(const a of k.slice(0,-1)){if(typeof o[a]!=='object'||!o[a])o[a]={};o=o[a]}
+ const z=k[k.length-1]
+ if(merge&&v&&typeof v==='object'){for(const [a,b] of Object.entries(v))put(path+'/'+a,b)}
+ else if(v===null)delete o[z];else o[z]=v
+}
+function open(){
+ if(!me)return
+ if(stream)stream.close();clearTimeout(renew);clearTimeout(retry)
+ const mine=stream=new EventSource(place(''))
+ const got=m=>e=>{if(mine!==stream)return;const j=JSON.parse(e.data);if(j)put(j.path,j.data,m);paint()}
+ mine.addEventListener('put',got(false));mine.addEventListener('patch',got(true))
+ mine.addEventListener('cancel',()=>leave('這個帳號不能看這個藥盒'))
+ mine.addEventListener('auth_revoked',again)
+ mine.onerror=()=>{if(mine===stream&&mine.readyState===2){stream=null;retry=setTimeout(again,4000)}}
+ renew=setTimeout(again,50*60000)
+}
+async function again(){if(!me)return;try{await fresh();open()}catch(e){if(/TOKEN|USER|INVALID/.test(e.message))leave('請重新登入');else retry=setTimeout(again,8000)}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me&&(!stream||stream.readyState===2))again()})
+// ---- 下指令：只有關蓋、取消關蓋、改時間。
+async function order(what,i,v,text){
+ if(wait)return
+ const id=Math.random().toString(36).slice(2,12)
+ wait={id,what,i,at:Date.now(),text};paint()
+ try{
+  const r=await fetch(place('/cmd'),{method:'PUT',body:JSON.stringify({id,do:what,i,v:v||'',at:{'.sv':'timestamp'}})})
+  if(!r.ok)throw 0
+  const j=await r.json();if(j&&j.at)skew=j.at-Date.now()
+ }catch(e){wait=null;tell('沒有送出去','請檢查手機的網路，再按一次。')}
+ paint()
+}
+const said={busy:'藥盒正在響或正在動，等一下再試。',fault:'馬達可能沒有開，或是蓋子卡住了。',position:'蓋子停在一半，要到藥盒前面按按鈕。',already:'蓋子本來就是關的。',away:'現在是外出模式，馬達不會動。',locked:'馬達被停止了，要到藥盒前面按一下按鈕。',late:'指令太晚才到，為了安全沒有做，請再按一次。',button:'有人在藥盒旁邊按了按鈕，已經取消，蓋子不會關。',cancelled:'已經取消，蓋子不會關。',cooldown:'馬達剛動過，等一下再試。'}
+function answered(){
+ const a=data.ack;if(!wait||!a||a.id!==wait.id)return
+ const w=wait;wait=null
+ if(a.r==='OK'){if(w.what==='times')dirty=false;tell(w.what==='times'?'時間改好了':w.what==='cancel'?'已經取消':names[w.i]+'藥格關好了',w.what==='close'?'蓋子已經關上。':'');return}
+ tell(w.what==='times'?'時間沒有改成功':a.r==='button'||a.r==='cancelled'?'沒有關蓋':names[w.i]+'藥格沒有關好',said[a.r]||'請再試一次。')
+}
+// ---- 視窗
+let yes=null
+function tell(t,p){ask(t,p,'知道了',null)}
+function ask(t,p,y,run){$('boxT').textContent=t;$('boxP').textContent=p;$('boxP').hidden=!p;$('boxY').textContent=y;$('boxN').hidden=!run;yes=run;if(!$('box').open)$('box').showModal()}
+$('boxY').onclick=()=>{const f=yes;yes=null;$('box').close();if(f)f()};$('boxN').onclick=()=>{yes=null;$('box').close()}
+// ---- 畫面
+const two=n=>String(n).padStart(2,'0'),hm=m=>two(Math.floor(m/60))+':'+two(m%60)
+const when=t=>{const d=new Date(t*1000);return (d.getUTCMonth()+1)+'/'+d.getUTCDate()+' '+two(d.getUTCHours())+':'+two(d.getUTCMinutes())}
+const words={ring:'提醒吃藥',ack_btn:'按藥盒按鈕確認了',ack_app:'用旁邊的手機確認了',open_btn:'按藥盒按鈕開蓋',open_app:'用旁邊的手機開蓋',open_timer:'時間到，自動開蓋',close_btn:'按藥盒按鈕關蓋',close_app:'用旁邊的手機關蓋',close_far:'從這個網站關蓋',at_open:'蓋子打開了',at_shut:'蓋子關好了',fail:'蓋子沒有到位',conflict:'蓋子感應不正常',edit:'用旁邊的手機改了設定',edit_far:'從這個網站改了時間',far_off:'取消了遠端關蓋',test:'測試提醒',skip:'沒有自動開蓋',stop:'馬達被停止了',previous:'前一天的藥沒有確認',damp_on:'濕度太高',damp_off:'濕度恢復正常',later:'留到明天再吃',boot:'藥盒開機'}
+const faults=['','蓋子感應不正常，請到藥盒前面檢查。','馬達可能沒有開。請藥盒旁邊的人打開馬達電源，再按一下那一格的按鈕。','蓋子關不起來。請藥盒旁邊的人看有沒有東西擋住、馬達電源有沒有開。','蓋子卡住了。請藥盒旁邊的人拿開東西，再按一下那一格的按鈕。','蓋子被人用手動過。請藥盒旁邊的人按一下那一格的按鈕。']
+function line(kind,big,small){const d=document.createElement('div');d.className='say '+kind;const b=document.createElement('b');b.textContent=big;d.append(b);if(small)d.append(small);return d}
+function paint(){
+ if(!me)return
+ answered()
+ const s=data.state,top=$('top');top.textContent=''
+ if(!s){top.append(line('warn','還沒收到藥盒的資料','請先在藥盒的設定裡登入雲端。'));for(const i of ['slots','log'])$(i).textContent='';$('timeGo').disabled=true;return}
+ const ago=now()-(data.seen||0),on=ago<150000
+ if(!on)top.append(line('bad','藥盒現在沒有連上網路','下面是 '+new Date(data.seen).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})+' 的狀況。提醒和按鈕還是照常能用。'))
+ const x=s.slot,f=x.findIndex(a=>a.err||a.s===3);let calm=on
+ if(f>=0){calm=false;top.append(line('bad',names[f]+'藥格有問題',faults[x[f].s===3?1:x[f].err]||faults[1]))}
+ const miss=x.map((a,i)=>a.pending&&s.ring!==i?names[i]:'').filter(Boolean)
+ if(s.ring>=0){calm=false;top.append(line('warn',names[s.ring]+'的藥時間到了','藥盒正在提醒，還沒按確認。'))}
+ if(miss.length&&!s.away){calm=false;top.append(line('warn',miss.join('、')+'的藥還沒確認','可以打電話關心一下。'))}
+ const left=x.map((a,i)=>a.s===2&&s.moving!==i?names[i]:'').filter(Boolean)
+ if(left.length){calm=false;top.append(line('warn',left.join('、')+'的蓋子還開著'))}
+ if(s.damp){calm=false;top.append(line('warn','濕度太高','藥品怕潮濕，請藥盒旁邊的人看一下。'))}
+ if(!s.rtc){calm=false;top.append(line('warn','藥盒的時間不準','請用旁邊的手機校正時間。'))}
+ if(s.away)top.append(line('warn','現在是外出模式','不會提醒，馬達也不會動。'))
+ else if(calm)top.append(line('good','一切正常'))
+ if(wait&&Date.now()-wait.at>45000){wait=null;tell('藥盒沒有回應','可能剛好斷線了，不確定有沒有做，請看上面蓋子的狀況。')}
+ // 三格
+ const box=$('slots');box.textContent=''
+ x.forEach((a,i)=>{
+  const d=document.createElement('div');d.className='slot'
+  const h=document.createElement('h3'),t=document.createElement('time'),p=document.createElement('p'),q=document.createElement('p')
+  h.textContent=names[i];t.textContent=hm(a.min);q.className='dim';q.style.textAlign='right';q.textContent='吃藥時間'
+  p.textContent=s.moving===i?(s.up?'正在開蓋':'正在關蓋'):s.far===i?'快要關蓋了，藥盒正在響':['蓋子停在一半','蓋子關著','蓋子開著','感應不正常'][a.s]
+  d.append(h,t,p,q)
+  if(a.s===2||s.far===i){
+   const b=document.createElement('button');const stopIt=s.far===i&&!s.farRun
+   if(stopIt){b.textContent='取消關蓋';b.onclick=()=>{wait=null;order('cancel',i)}}
+   else{b.className='main';const doing=wait&&wait.what==='close'&&wait.i===i;b.textContent=doing?'已經送出，請等一下':'遠端關蓋';b.disabled=!on||!!wait||s.away||f>=0||s.moving>=0||s.ring>=0
+    b.onclick=()=>ask('要關上'+names[i]+'藥格嗎？','你看不到現場，請先想一下有沒有人正在拿藥。\n\n藥盒會先響 10 秒再慢慢關上，旁邊的人按任何一顆按鈕就會取消。','關蓋',()=>order('close',i))}
+   d.append(b)
+  }
+  box.append(d)
+ })
+ $('temp').textContent=s.t===9999?'--':(s.t/10).toFixed(0)+' °C';$('hum').textContent=s.h===9999?'--':(s.h/10).toFixed(0)+' %'
+ if(!dirty&&!(document.activeElement&&document.activeElement.type==='time'))x.forEach((a,i)=>$('t'+i).value=hm(a.min))
+ $('timeGo').disabled=!on||!dirty||!!wait;$('timeGo').textContent=wait&&wait.what==='times'?'正在儲存':'儲存時間'
+ // 紀錄
+ const rows=Object.entries(data.log||{}).sort((a,b)=>a[0]<b[0]?1:-1).map(a=>a[1]).filter(r=>r&&words[r[1]]).slice(0,60),ol=$('log');ol.textContent=''
+ for(const [t,k,i] of rows){const li=document.createElement('li'),c=document.createElement('time'),b=document.createElement('span');c.textContent=t?when(t):'時間不明';b.textContent=(names[i]?names[i]+'：':'')+words[k];li.append(c,b);ol.append(li)}
+ if(!rows.length){const li=document.createElement('li');li.textContent='還沒有紀錄';ol.append(li)}
+}
+$('timeForm').oninput=()=>{dirty=true;paint()}
+$('timeForm').onsubmit=e=>{
+ e.preventDefault();const v=[0,1,2].map(i=>{const [h,m]=$('t'+i).value.split(':').map(Number);return h*60+m})
+ if(!(v[0]<v[1]&&v[1]<v[2]))return tell('時間順序不對','早上要最早，晚上要最晚。')
+ ask('要改成這個時間嗎？',v.map((m,i)=>names[i]+' '+hm(m)).join('\n'),'儲存',()=>order('times',0,v.join(',')))
+}
+setInterval(()=>{if(me&&!document.hidden)paint()},5000)
+</script>
+</body>
+</html>
